@@ -1,0 +1,85 @@
+CREATE DATABASE IF NOT EXISTS bd_edificio;
+USE bd_edificio;
+
+-- 1. Tabla de Inquilinos
+CREATE TABLE IF NOT EXISTS inquilinos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    numero INT UNIQUE NOT NULL,
+    departamento VARCHAR(10) NOT NULL,
+    inquilino VARCHAR(150) NOT NULL DEFAULT 'Sin Ocupante',
+    carnet VARCHAR(20) NOT NULL DEFAULT '-',
+    whatsapp VARCHAR(20) NOT NULL DEFAULT '',
+    alquiler DECIMAL(10,2) DEFAULT 0.00,
+    mantenimiento DECIMAL(10,2) DEFAULT 0.00,
+    limpieza DECIMAL(10,2) DEFAULT 0.00,
+    seguridad DECIMAL(10,2) DEFAULT 0.00,
+    agua DECIMAL(10,2) DEFAULT 0.00,
+    electricidad DECIMAL(10,2) DEFAULT 0.00,
+    total DECIMAL(10,2) GENERATED ALWAYS AS (alquiler + mantenimiento + limpieza + seguridad + agua + electricidad) STORED,
+    recibo_pago VARCHAR(255) NULL,
+    monto_recibido DECIMAL(10,2) DEFAULT 0.00,
+    diferencia DECIMAL(10,2) DEFAULT 0.00,
+    estado VARCHAR(20) DEFAULT 'Al día'
+);
+
+-- 2. Tabla de Historial de Pagos
+CREATE TABLE IF NOT EXISTS pagos (
+    id_pago INT AUTO_INCREMENT PRIMARY KEY,
+    id_inquilino INT,
+    fecha_pago DATE NOT NULL,
+    alquiler DECIMAL(10,2),
+    mantenimiento DECIMAL(10,2),
+    limpieza DECIMAL(10,2),
+    seguridad DECIMAL(10,2),
+    agua DECIMAL(10,2),
+    electricidad DECIMAL(10,2),
+    total DECIMAL(10,2),
+    monto_recibido DECIMAL(10,2),
+    diferencia DECIMAL(10,2),
+    estado VARCHAR(20),
+    recibo_pago VARCHAR(255),
+    FOREIGN KEY (id_inquilino) REFERENCES inquilinos(id) ON DELETE CASCADE
+);
+
+-- 3. Semilla de Datos (Inserta los 40 departamentos automáticamente con algunos deudores de prueba)
+INSERT INTO inquilinos (numero, departamento, inquilino, carnet, whatsapp, alquiler, mantenimiento, limpieza, seguridad, agua, electricidad, estado) VALUES
+(101, '101', 'Fernando Castro', '1234567 LP', '59170000000', 0, 0, 0, 0, 0, 0, 'Al día'),
+(102, '102', 'Juan Pérez', '7654321 LP', '59171111111', 0, 0, 0, 0, 0, 0, 'Al día'),
+(103, '103', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(104, '104', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(201, '201', 'Carlos Gómez', '8888888 LP', '59172222222', 0, 0, 0, 0, 0, 0, 'Al día'),
+(202, '202', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(203, '203', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(204, '204', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(301, '301', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(302, '302', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(303, '303', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(304, '304', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(401, '401', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(402, '402', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(403, '403', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(404, '404', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(501, '501', 'María Delgado', '4545454 LP', '59173333333', 1500, 100, 50, 80, 30, 75, 'Con deuda'),
+(502, '502', 'Luis Arce', '6363636 LP', '59174444444', 1500, 100, 50, 80, 30, 75, 'Con deuda'),
+(503, '503', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(504, '504', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(601, '601', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(602, '602', 'Jorge Quiroga', '2121212 LP', '59175555555', 1200, 100, 50, 80, 40, 60, 'Con deuda'),
+(603, '603', 'Ana Barba', '9090909 LP', '59176666666', 1200, 100, 50, 80, 40, 60, 'Con deuda'),
+(604, '604', 'Pedro Pascal', '1111112 LP', '59177777777', 1200, 100, 50, 80, 40, 60, 'Con deuda'),
+(701, '701', 'Leydi Quispe', '9999991 LP', '59178888888', 1600, 120, 50, 80, 35, 90, 'Con deuda'),
+(702, '702', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(703, '703', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(704, '704', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(801, '801', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(802, '802', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(803, '803', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(804, '804', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(901, '901', 'Roberto Carlos', '3333331 LP', '59179999999', 1800, 150, 60, 100, 50, 110, 'Con deuda'),
+(902, '902', 'Lucía Méndez', '5555552 LP', '59160000000', 1800, 150, 60, 100, 50, 110, 'Con deuda'),
+(903, '903', 'Esteban Quito', '4444443 LP', '59161111111', 1800, 150, 60, 100, 50, 110, 'Con deuda'),
+(904, '904', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(1001, '1001', 'Gualberto Villarroel', '8888811 LP', '59162222222', 2000, 200, 70, 100, 60, 130, 'Con deuda'),
+(1002, '1002', 'Hugo Banzer', '7777722 LP', '59163333333', 2000, 200, 70, 100, 60, 130, 'Con deuda'),
+(1003, '1003', 'Sin Ocupante', '-', '', 0, 0, 0, 0, 0, 0, 'Al día'),
+(1004, '1004', 'René Barrientos', '6666633 LP', '59164444444', 2000, 200, 70, 100, 60, 130, 'Con deuda');
